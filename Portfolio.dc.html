@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#FFF7EC">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect x="470" y="300" width="260" height="200" rx="36" fill="#FF5A36" stroke="#1a1410" stroke-width="14" transform="rotate(-6 600 400)"/>
+    <text x="600" y="430" font-family="Arial, sans-serif" font-weight="800" font-size="120" fill="#fff" text-anchor="middle" transform="rotate(-6 600 400)">KG</text>
+    <circle cx="300" cy="240" r="34" fill="#11B57A" stroke="#1a1410" stroke-width="12"/>
+    <rect x="840" y="220" width="64" height="64" rx="14" fill="#FFC53D" stroke="#1a1410" stroke-width="12"/>
+    <circle cx="880" cy="560" r="26" fill="#6C4CFF" stroke="#1a1410" stroke-width="12"/>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#FFF7EC;}
+  ::selection{background:#6C4CFF;color:#fff}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes blob{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}50%{border-radius:58% 42% 40% 60%/53% 58% 42% 47%}}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+  @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(17,181,122,.6)}50%{transform:scale(1.25);box-shadow:0 0 0 6px rgba(17,181,122,0)}}
+  @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(8px,-12px) rotate(8deg)}66%{transform:translate(-6px,8px) rotate(-6deg)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="font-family:'Space Grotesk',sans-serif;color:#1a1410;background:#FFF7EC;background-image:radial-gradient(#1a141015 1.4px,transparent 1.4px);background-size:26px 26px;overflow-x:hidden;position:relative;">
+
+  <!-- ===== NAV ===== -->
+  <nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(255,247,236,.82);backdrop-filter:blur(10px);border-bottom:3px solid #1a1410;flex-wrap:wrap;">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#1a1410;">
+      <span style="width:38px;height:38px;display:grid;place-items:center;background:#FF5A36;color:#fff;border:3px solid #1a1410;border-radius:12px;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;box-shadow:3px 3px 0 #1a1410;transform:rotate(-6deg);">KG</span>
+      <span style="font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;letter-spacing:-.5px;">Kiran Gummalla</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:'Space Mono';font-size:13px;font-weight:700;">
+      <a href="#about" style="text-decoration:none;color:#1a1410;padding:7px 12px;border-radius:20px;">about</a>
+      <a href="#skills" style="text-decoration:none;color:#1a1410;padding:7px 12px;border-radius:20px;">skills</a>
+      <a href="#work" style="text-decoration:none;color:#1a1410;padding:7px 12px;border-radius:20px;">work</a>
+      <a href="#process" style="text-decoration:none;color:#1a1410;padding:7px 12px;border-radius:20px;">process</a>
+      <a href="#edu" style="text-decoration:none;color:#1a1410;padding:7px 12px;border-radius:20px;">edu</a>
+      <a href="mailto:kirangummalla13@gmail.com" style="text-decoration:none;color:#fff;background:#6C4CFF;border:3px solid #1a1410;padding:8px 16px;border-radius:22px;box-shadow:3px 3px 0 #1a1410;">Hire me ✦</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="top" style="position:relative;padding:64px 28px 56px;max-width:1120px;margin:0 auto;">
+    <span style="position:absolute;top:24px;right:40px;width:120px;height:120px;background:#FFC53D;animation:blob 9s ease-in-out infinite,floaty 6s ease-in-out infinite;border:3px solid #1a1410;z-index:0;"></span>
+    <span style="position:absolute;bottom:0;left:8px;width:74px;height:74px;border-radius:50%;background:#11B57A;border:3px solid #1a1410;animation:floaty 5s ease-in-out infinite;z-index:0;"></span>
+    <span style="position:absolute;top:120px;right:180px;width:30px;height:30px;background:#FF5DA2;border:3px solid #1a1410;animation:drift 7s ease-in-out infinite;z-index:0;"></span>
+    <span style="position:absolute;top:60px;right:8px;font-size:34px;animation:drift 9s ease-in-out infinite;z-index:0;">✦</span>
+    <span style="position:absolute;bottom:40px;left:90px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid #2E8BF7;animation:drift 8s ease-in-out infinite;z-index:0;"></span>
+
+    <div style="position:relative;z-index:1;">
+      <span style="display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono';font-weight:700;font-size:13px;background:#fff;border:3px solid #1a1410;border-radius:30px;padding:7px 14px;box-shadow:3px 3px 0 #1a1410;transform:rotate(-2deg);">
+        <span style="width:9px;height:9px;border-radius:50%;background:#11B57A;display:inline-block;animation:pulse 1.8s ease-in-out infinite;"></span> available for UI/UX roles
+      </span>
+
+      <h1 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(48px,9vw,116px);line-height:.92;letter-spacing:-3px;margin:22px 0 14px;text-wrap:balance;">
+        <span style="display:block;">Hi, I'm Kiran —</span>
+        <span style="display:block;">I design
+          <span style="position:relative;display:inline-block;color:#FF5A36;">friendly<svg viewBox="0 0 220 18" style="position:absolute;left:0;bottom:-6px;width:100%;height:14px;" preserveAspectRatio="none"><path d="M3 13 C 60 4, 160 4, 217 11" fill="none" stroke="#FFC53D" stroke-width="6" stroke-linecap="round"/></svg></span>
+          interfaces.
+        </span>
+      </h1>
+
+      <p style="max-width:560px;font-size:19px;line-height:1.55;margin:0 0 26px;color:#3a312a;">
+        UI/UX Designer &amp; front-end developer. I turn fuzzy ideas into clean, modern, <em style="font-style:normal;background:#FFE08A;padding:0 4px;border-radius:4px;">delightfully usable</em> products — from Figma all the way to shipped HTML &amp; CSS.
+      </p>
+
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <a href="#work" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#fff;background:#FF5A36;border:3px solid #1a1410;padding:14px 24px;border-radius:30px;box-shadow:4px 4px 0 #1a1410;font-size:15px;">See my work →</a>
+        <a href="mailto:kirangummalla13@gmail.com" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#1a1410;background:#fff;border:3px solid #1a1410;padding:14px 24px;border-radius:30px;box-shadow:4px 4px 0 #1a1410;font-size:15px;">Let's talk ✦</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MARQUEE ===== -->
+  <div style="border-top:3px solid #1a1410;border-bottom:3px solid #1a1410;background:#6C4CFF;overflow:hidden;padding:12px 0;transform:rotate(-1deg) scale(1.02);margin:8px 0 48px;">
+    <div style="display:flex;width:max-content;animation:marquee 22s linear infinite;font-family:'Bricolage Grotesque';font-weight:800;font-size:26px;color:#fff;white-space:nowrap;">
+      <span ref="{{ marqueeRef }}">{{ marqueeText }}</span>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT + STATS ===== -->
+  <section id="about" style="max-width:1120px;margin:0 auto;padding:24px 28px 64px;display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center;">
+    <div data-reveal>
+      <span style="font-family:'Space Mono';font-weight:700;color:#6C4CFF;font-size:14px;">// about me</span>
+      <h2 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.04;letter-spacing:-1.5px;margin:8px 0 16px;">Final-year design nerd, professional pixel-wrangler.</h2>
+      <p style="font-size:17px;line-height:1.6;color:#3a312a;margin:0 0 14px;">I'm a final-year B.Tech (AI &amp; ML) student with a serious soft spot for clean interfaces and tiny delightful interactions. I design in <strong>Figma, Adobe XD &amp; Framer</strong>, then bring layouts to life with responsive <strong>HTML &amp; CSS</strong>.</p>
+      <p style="font-size:17px;line-height:1.6;color:#3a312a;margin:0;">I obsess over visual hierarchy, typography, color systems and micro-interactions — and I love AI-assisted design workflows that let me move fast without losing the craft.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div data-reveal style="background:#FFC53D;border:3px solid #1a1410;border-radius:18px;padding:18px;box-shadow:4px 4px 0 #1a1410;transform:rotate(-2deg);">
+        <div data-count="2" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;line-height:1;">0</div>
+        <div style="font-family:'Space Mono';font-size:12px;font-weight:700;margin-top:4px;">shipped projects</div>
+      </div>
+      <div data-reveal style="background:#11B57A;color:#fff;border:3px solid #1a1410;border-radius:18px;padding:18px;box-shadow:4px 4px 0 #1a1410;transform:rotate(2deg);">
+        <div data-count="7" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;line-height:1;">0</div>
+        <div style="font-family:'Space Mono';font-size:12px;font-weight:700;margin-top:4px;">design tools</div>
+      </div>
+      <div data-reveal style="background:#2E8BF7;color:#fff;border:3px solid #1a1410;border-radius:18px;padding:18px;box-shadow:4px 4px 0 #1a1410;transform:rotate(2deg);">
+        <div data-count="100" data-suffix="%" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;line-height:1;">0</div>
+        <div style="font-family:'Space Mono';font-size:12px;font-weight:700;margin-top:4px;">responsive builds</div>
+      </div>
+      <div data-reveal style="background:#FF5DA2;color:#fff;border:3px solid #1a1410;border-radius:18px;padding:18px;box-shadow:4px 4px 0 #1a1410;transform:rotate(-2deg);">
+        <div data-count="2026" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:40px;line-height:1;">0</div>
+        <div style="font-family:'Space Mono';font-size:12px;font-weight:700;margin-top:4px;">graduating year</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" style="background:#1a1410;color:#FFF7EC;border-top:3px solid #1a1410;border-bottom:3px solid #1a1410;padding:60px 28px;">
+    <div style="max-width:1120px;margin:0 auto;">
+      <span style="font-family:'Space Mono';font-weight:700;color:#FFC53D;font-size:14px;">// the toolkit</span>
+      <h2 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(30px,4.6vw,50px);letter-spacing:-1.5px;margin:8px 0 32px;">Things I'm good at ✦</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+        <div data-reveal style="background:#221b15;border:3px solid #FF5A36;border-radius:20px;padding:22px;">
+          <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:#FF5A36;margin-bottom:14px;">Design Tools</div>
+          <div ref="{{ chipsDesign }}" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+        <div data-reveal style="background:#221b15;border:3px solid #11B57A;border-radius:20px;padding:22px;">
+          <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:#11B57A;margin-bottom:14px;">Front-End</div>
+          <div ref="{{ chipsCode }}" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+        <div data-reveal style="background:#221b15;border:3px solid #6C4CFF;border-radius:20px;padding:22px;">
+          <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:#9d86ff;margin-bottom:14px;">UI/UX Fundamentals</div>
+          <div ref="{{ chipsUx }}" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+        <div data-reveal style="background:#221b15;border:3px solid #2E8BF7;border-radius:20px;padding:22px;">
+          <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:#5fa9f9;margin-bottom:14px;">Productivity</div>
+          <div ref="{{ chipsProd }}" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section id="work" style="max-width:1120px;margin:0 auto;padding:64px 28px 24px;">
+    <span style="font-family:'Space Mono';font-weight:700;color:#FF5A36;font-size:14px;">// selected work</span>
+    <h2 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(30px,5vw,54px);letter-spacing:-2px;margin:8px 0 8px;">Projects I'm proud of</h2>
+    <p style="font-family:'Space Mono';font-size:14px;color:#3a312a;margin:0 0 40px;">peek the mini live previews below — every card links to the real thing ↓</p>
+
+    <!-- THEMEFORGE -->
+    <article data-reveal data-tilt style="background:#fff;border:3px solid #1a1410;border-radius:26px;box-shadow:8px 8px 0 #6C4CFF;overflow:hidden;margin-bottom:48px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+        <!-- mockup -->
+        <div style="background:linear-gradient(135deg,#efe9ff,#ffe7f3);padding:26px;border-right:3px solid #1a1410;">
+          <div style="background:#15121c;border:3px solid #1a1410;border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 rgba(0,0,0,.18);">
+            <div style="display:flex;align-items:center;gap:6px;padding:9px 12px;background:#221c2e;border-bottom:2px solid #000;">
+              <span style="width:11px;height:11px;border-radius:50%;background:#FF5A36;"></span>
+              <span style="width:11px;height:11px;border-radius:50%;background:#FFC53D;"></span>
+              <span style="width:11px;height:11px;border-radius:50%;background:#11B57A;"></span>
+              <span style="margin-left:10px;font-family:'Space Mono';font-size:10px;color:#9b8fb5;">themeforge.studio</span>
+            </div>
+            <div style="padding:14px;">
+              <div style="font-family:'Bricolage Grotesque';font-weight:800;color:#fff;font-size:15px;margin-bottom:10px;">🎨 Theme Generator</div>
+              <div style="display:flex;gap:7px;margin-bottom:12px;">
+                <span ref="{{ tfSw1 }}" style="width:30px;height:30px;border-radius:8px;background:#6C4CFF;border:2px solid #000;cursor:pointer;"></span>
+                <span ref="{{ tfSw2 }}" style="width:30px;height:30px;border-radius:8px;background:#11B57A;border:2px solid #000;cursor:pointer;"></span>
+                <span ref="{{ tfSw3 }}" style="width:30px;height:30px;border-radius:8px;background:#FF5DA2;border:2px solid #000;cursor:pointer;"></span>
+                <span ref="{{ tfSw4 }}" style="width:30px;height:30px;border-radius:8px;background:#FFC53D;border:2px solid #000;cursor:pointer;"></span>
+              </div>
+              <div ref="{{ tfPreview }}" style="background:#221c2e;border:2px solid #3a3150;border-radius:10px;padding:12px;margin-bottom:10px;transition:border-color .3s;">
+                <div ref="{{ tfPvTitle }}" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:13px;color:#6C4CFF;transition:color .3s;">Aa Heading</div>
+                <div style="font-size:10px;color:#cfc6e0;margin:4px 0 8px;">Body copy preview text</div>
+                <div ref="{{ tfPvBtn }}" style="display:inline-block;background:#6C4CFF;color:#fff;font-family:'Space Mono';font-size:10px;font-weight:700;padding:5px 12px;border-radius:14px;transition:background .3s;">Button</div>
+              </div>
+              <div style="font-family:'Space Mono';font-size:9.5px;color:#7de0b8;background:#0f1a14;border:2px solid #1c3a2a;border-radius:8px;padding:8px;line-height:1.5;">
+                <span style="color:#ff8fce;">--primary</span>: <span ref="{{ tfHex }}">#6C4CFF</span>;<br>
+                <span style="color:#ff8fce;">--radius</span>: 14px;
+              </div>
+              <button ref="{{ tfExport }}" style="margin-top:10px;width:100%;background:#11B57A;color:#fff;border:2px solid #000;font-family:'Space Mono';font-weight:700;font-size:11px;padding:8px;border-radius:10px;cursor:pointer;">⬇ Export ZIP</button>
+            </div>
+          </div>
+          <div style="text-align:center;font-family:'Space Mono';font-size:11px;color:#6C4CFF;margin-top:10px;font-weight:700;">↑ tap a swatch — it's live!</div>
+        </div>
+        <!-- details -->
+        <div style="padding:30px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-family:'Space Mono';font-weight:700;font-size:12px;background:#6C4CFF;color:#fff;padding:4px 10px;border-radius:20px;">01</span>
+            <span style="font-family:'Space Mono';font-size:12px;color:#6c6259;">React · CSS</span>
+          </div>
+          <h3 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;letter-spacing:-1px;margin:0 0 10px;">ThemeForge Studio</h3>
+          <p style="font-size:15.5px;line-height:1.55;color:#3a312a;margin:0 0 14px;">A Figma-style theme-generation web app — create, preview &amp; export custom design themes in real time. Multi-screen UI spanning a landing page, dashboard, live code editor and preview panel.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;">
+            <li style="display:flex;gap:8px;font-size:14px;color:#3a312a;"><span>✦</span> Cohesive color, type &amp; component system across every screen</li>
+            <li style="display:flex;gap:8px;font-size:14px;color:#3a312a;"><span>✦</span> Real-time live preview as users tweak tokens</li>
+            <li style="display:flex;gap:8px;font-size:14px;color:#3a312a;"><span>✦</span> ZIP export + code view — download themes as ready-to-use code</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="https://themeforge-studio-r8es5bkz8-gummalla-kiran-s-projects.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#fff;background:#1a1410;border:3px solid #1a1410;padding:11px 20px;border-radius:24px;box-shadow:3px 3px 0 #6C4CFF;font-size:13px;">Live demo ↗</a>
+            <a href="https://github.com/gummallakiran" target="_blank" rel="noopener" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#1a1410;background:#fff;border:3px solid #1a1410;padding:11px 20px;border-radius:24px;font-size:13px;">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- OAHELPER -->
+    <article data-reveal data-tilt style="background:#fff;border:3px solid #1a1410;border-radius:26px;box-shadow:8px 8px 0 #FF5A36;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+        <!-- details -->
+        <div style="padding:30px;display:flex;flex-direction:column;justify-content:center;border-right:3px solid #1a1410;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-family:'Space Mono';font-weight:700;font-size:12px;background:#FF5A36;color:#fff;padding:4px 10px;border-radius:20px;">02</span>
+            <span style="font-family:'Space Mono';font-size:12px;color:#6c6259;">HTML · CSS · Responsive</span>
+          </div>
+          <h3 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;letter-spacing:-1px;margin:0 0 10px;">OAHelper — Landing Page</h3>
+          <p style="font-size:15.5px;line-height:1.55;color:#3a312a;margin:0 0 14px;">A modern, dark-themed landing page for an ed-tech platform helping students prep for company-specific online assessments. Clear hierarchy across hero, features, how-it-works, testimonials &amp; pricing.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;">
+            <li style="display:flex;gap:8px;font-size:14px;color:#3a312a;"><span>✦</span> Micro-interactions: animated counters, scroll-reveal, sticky progress bar</li>
+            <li style="display:flex;gap:8px;font-size:14px;color:#3a312a;"><span>✦</span> Conversion-focused section flow &amp; visual hierarchy</li>
+            <li style="display:flex;gap:8px;font-size:14px;color:#3a312a;"><span>✦</span> Fully responsive + custom mobile accordion nav</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="https://landing-page-six-gamma-48.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#fff;background:#1a1410;border:3px solid #1a1410;padding:11px 20px;border-radius:24px;box-shadow:3px 3px 0 #FF5A36;font-size:13px;">Live demo ↗</a>
+            <a href="https://github.com/gummallakiran" target="_blank" rel="noopener" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#1a1410;background:#fff;border:3px solid #1a1410;padding:11px 20px;border-radius:24px;font-size:13px;">GitHub ↗</a>
+          </div>
+        </div>
+        <!-- mockup -->
+        <div style="background:linear-gradient(135deg,#11151f,#1c1230);padding:26px;">
+          <div style="background:#0c0f17;border:3px solid #1a1410;border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 rgba(0,0,0,.25);">
+            <div style="display:flex;align-items:center;gap:6px;padding:9px 12px;background:#141926;border-bottom:2px solid #000;">
+              <span style="width:11px;height:11px;border-radius:50%;background:#FF5A36;"></span>
+              <span style="width:11px;height:11px;border-radius:50%;background:#FFC53D;"></span>
+              <span style="width:11px;height:11px;border-radius:50%;background:#11B57A;"></span>
+              <span style="margin-left:10px;font-family:'Space Mono';font-size:10px;color:#5d6b85;">oahelper.in</span>
+            </div>
+            <div style="padding:16px;">
+              <span style="font-family:'Space Mono';font-size:9px;font-weight:700;color:#c0a3ff;border:1px solid #4a3a7a;border-radius:20px;padding:3px 8px;">OA · DSA · PLACEMENTS</span>
+              <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:21px;color:#fff;line-height:1.05;margin:10px 0 6px;">Ready to crack your next <span style="color:#FF7A5C;">OA?</span></div>
+              <div style="font-size:10px;color:#8b95ab;margin-bottom:12px;">Practice company-specific questions trusted by thousands of students.</div>
+              <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+                <span style="font-family:'Space Mono';font-size:9px;font-weight:700;background:#FF5A36;color:#fff;padding:5px 10px;border-radius:14px;">Start practicing</span>
+                <span style="font-family:'Space Mono';font-size:9px;font-weight:700;background:transparent;color:#c0a3ff;border:1px solid #4a3a7a;padding:5px 10px;border-radius:14px;">Go Premium</span>
+              </div>
+              <div style="background:#11151f;border:1px solid #232c40;border-radius:10px;padding:10px;">
+                <div style="display:flex;justify-content:space-between;font-family:'Space Mono';font-size:8.5px;color:#5d6b85;margin-bottom:7px;"><span>AMAZON · OA PRACTICE</span><span style="color:#FFC53D;">PREMIUM</span></div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#cdd5e3;padding:5px 0;border-bottom:1px solid #1c2436;"><span style="color:#11B57A;">✓</span> Two Sum — Hashing <span style="margin-left:auto;color:#6fe0aa;font-size:8px;">Easy</span></div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#cdd5e3;padding:5px 0;border-bottom:1px solid #1c2436;"><span style="color:#11B57A;">✓</span> Number of Islands <span style="margin-left:auto;color:#FFC53D;font-size:8px;">Medium</span></div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#8b95ab;padding:5px 0;"><span style="color:#5d6b85;">○</span> LRU Cache Design <span style="margin-left:auto;color:#FF7A5C;font-size:8px;">Medium</span></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:12px;text-align:center;">
+                <div style="flex:1;"><div ref="{{ oaC1 }}" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;color:#fff;">0</div><div style="font-family:'Space Mono';font-size:8px;color:#5d6b85;">students</div></div>
+                <div style="flex:1;"><div ref="{{ oaC2 }}" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;color:#fff;">0</div><div style="font-family:'Space Mono';font-size:8px;color:#5d6b85;">companies</div></div>
+                <div style="flex:1;"><div ref="{{ oaC3 }}" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;color:#fff;">0</div><div style="font-family:'Space Mono';font-size:8px;color:#5d6b85;">questions</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;font-family:'Space Mono';font-size:11px;color:#FFC53D;margin-top:10px;font-weight:700;">live preview — counters tick up ↑</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process" style="max-width:1120px;margin:0 auto;padding:64px 28px;">
+    <span style="font-family:'Space Mono';font-weight:700;color:#11B57A;font-size:14px;">// how I work</span>
+    <h2 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(30px,4.6vw,50px);letter-spacing:-1.5px;margin:8px 0 32px;">My design process</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+      <div data-reveal style="background:#FFC53D;border:3px solid #1a1410;border-radius:20px;padding:22px;box-shadow:5px 5px 0 #1a1410;">
+        <div style="font-family:'Gloria Hallelujah';font-size:30px;">01</div>
+        <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin:6px 0;">Empathise &amp; define</div>
+        <p style="font-size:14px;line-height:1.5;color:#2a221c;margin:0;">Understand the user, the goal, and the messy problem before touching a single pixel.</p>
+      </div>
+      <div data-reveal style="background:#FF5DA2;color:#fff;border:3px solid #1a1410;border-radius:20px;padding:22px;box-shadow:5px 5px 0 #1a1410;">
+        <div style="font-family:'Gloria Hallelujah';font-size:30px;">02</div>
+        <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin:6px 0;">Wireframe &amp; flow</div>
+        <p style="font-size:14px;line-height:1.5;margin:0;opacity:.95;">Sketch structure, map flows and nail hierarchy in low fidelity, fast.</p>
+      </div>
+      <div data-reveal style="background:#6C4CFF;color:#fff;border:3px solid #1a1410;border-radius:20px;padding:22px;box-shadow:5px 5px 0 #1a1410;">
+        <div style="font-family:'Gloria Hallelujah';font-size:30px;">03</div>
+        <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin:6px 0;">Design system</div>
+        <p style="font-size:14px;line-height:1.5;margin:0;opacity:.95;">Build a cohesive system — color, type, components — so every screen feels one.</p>
+      </div>
+      <div data-reveal style="background:#11B57A;color:#fff;border:3px solid #1a1410;border-radius:20px;padding:22px;box-shadow:5px 5px 0 #1a1410;">
+        <div style="font-family:'Gloria Hallelujah';font-size:30px;">04</div>
+        <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin:6px 0;">Build &amp; polish</div>
+        <p style="font-size:14px;line-height:1.5;margin:0;opacity:.95;">Ship responsive HTML/CSS and sweat the micro-interactions until it feels alive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="edu" style="background:#fff;border-top:3px solid #1a1410;border-bottom:3px solid #1a1410;padding:60px 28px;">
+    <div style="max-width:1120px;margin:0 auto;">
+      <span style="font-family:'Space Mono';font-weight:700;color:#FF5A36;font-size:14px;">// the journey</span>
+      <h2 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(30px,4.6vw,50px);letter-spacing:-1.5px;margin:8px 0 32px;">Education</h2>
+      <div style="display:grid;gap:16px;">
+        <div data-reveal style="display:flex;gap:18px;align-items:flex-start;background:#FFF7EC;border:3px solid #1a1410;border-radius:18px;padding:20px;">
+          <span style="font-family:'Space Mono';font-weight:700;font-size:12px;background:#6C4CFF;color:#fff;padding:6px 12px;border-radius:20px;white-space:nowrap;">2022 — Present</span>
+          <div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:21px;">B.Tech — Artificial Intelligence &amp; Machine Learning</div><div style="font-size:14px;color:#3a312a;margin-top:3px;">Aditya College of Engineering, Surampalem · CGPA 7.35</div></div>
+        </div>
+        <div data-reveal style="display:flex;gap:18px;align-items:flex-start;background:#FFF7EC;border:3px solid #1a1410;border-radius:18px;padding:20px;">
+          <span style="font-family:'Space Mono';font-weight:700;font-size:12px;background:#11B57A;color:#fff;padding:6px 12px;border-radius:20px;white-space:nowrap;">2020 — 2022</span>
+          <div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:21px;">Board of Intermediate Education</div><div style="font-size:14px;color:#3a312a;margin-top:3px;">Aditya Junior College, Tadepalligudem · 70%</div></div>
+        </div>
+        <div data-reveal style="display:flex;gap:18px;align-items:flex-start;background:#FFF7EC;border:3px solid #1a1410;border-radius:18px;padding:20px;">
+          <span style="font-family:'Space Mono';font-weight:700;font-size:12px;background:#FF5DA2;color:#fff;padding:6px 12px;border-radius:20px;white-space:nowrap;">2019 — 2020</span>
+          <div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:21px;">SSC</div><div style="font-size:14px;color:#3a312a;margin-top:3px;">Kimberly School, Tadepalligudem · 90.5%</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <footer id="contact" style="background:#1a1410;color:#FFF7EC;padding:72px 28px 40px;position:relative;overflow:hidden;">
+    <span style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:#FFC53D;animation:blob 10s ease-in-out infinite;opacity:.9;"></span>
+    <div style="max-width:1120px;margin:0 auto;position:relative;z-index:1;">
+      <h2 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(40px,8vw,92px);letter-spacing:-3px;line-height:.95;margin:0 0 18px;">Let's build something<br><span style="color:#FF7A5C;">friendly</span> together.</h2>
+      <p style="font-size:18px;color:#cabfb2;max-width:520px;margin:0 0 32px;">Open to UI/UX Designer roles &amp; internships. Got a product that needs love? My inbox is open.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px;">
+        <a href="mailto:kirangummalla13@gmail.com" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#1a1410;background:#FFC53D;border:3px solid #FFC53D;padding:14px 24px;border-radius:30px;font-size:15px;box-shadow:4px 4px 0 #FF5A36;">✉ kirangummalla13@gmail.com</a>
+        <a href="tel:+919398048848" style="text-decoration:none;font-family:'Space Mono';font-weight:700;color:#FFF7EC;background:transparent;border:3px solid #FFF7EC;padding:14px 24px;border-radius:30px;font-size:15px;">📞 +91 93980 48848</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;font-family:'Space Mono';font-size:14px;font-weight:700;border-top:2px solid #3a322a;padding-top:24px;">
+        <a href="https://github.com/gummallakiran" target="_blank" rel="noopener" style="color:#FFF7EC;text-decoration:none;">GitHub ↗</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" style="color:#FFF7EC;text-decoration:none;">LinkedIn ↗</a>
+        <a href="mailto:kirangummalla13@gmail.com" style="color:#FFF7EC;text-decoration:none;">Email ↗</a>
+        <span style="color:#6c6259;margin-left:auto;">© 2026 Kiran Gummalla — designed &amp; built with ♥</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const tools = "Figma · Adobe XD · Framer · Canva · Stitch · Claude AI · HTML · CSS · Responsive Design · UI/UX · Typography · Color Theory · ";
+    return {
+      rootRef: (el) => { this.root = el; },
+      marqueeRef: (el) => { this.marquee = el; },
+      marqueeText: "✦ UI/UX DESIGN ✦ FRONT-END ✦ FIGMA ✦ MICRO-INTERACTIONS ✦ DESIGN SYSTEMS ✦ PROTOTYPING ",
+      chipsDesign: (el) => this.fillChips(el, ["Figma","Adobe XD","Canva","Stitch","Claude AI Design","Framer","Whimsical"], "#FF5A36"),
+      chipsCode: (el) => this.fillChips(el, ["HTML","CSS","Responsive Web Design"], "#11B57A"),
+      chipsUx: (el) => this.fillChips(el, ["Visual Hierarchy","Typography","Color Theory","Design Systems","Wireframing","Prototyping","Micro-interactions"], "#6C4CFF"),
+      chipsProd: (el) => this.fillChips(el, ["Google Workspace","Microsoft Excel"], "#2E8BF7"),
+      // themeforge interactive refs
+      tfSw1: (el)=>this.bindSwatch(el,"#6C4CFF"), tfSw2:(el)=>this.bindSwatch(el,"#11B57A"),
+      tfSw3:(el)=>this.bindSwatch(el,"#FF5DA2"), tfSw4:(el)=>this.bindSwatch(el,"#FFC53D"),
+      tfPreview:(el)=>{this.tfPreview=el;}, tfPvTitle:(el)=>{this.tfPvTitle=el;},
+      tfPvBtn:(el)=>{this.tfPvBtn=el;}, tfHex:(el)=>{this.tfHex=el;},
+      tfExport:(el)=>{ if(el&&!el._b){el._b=1; el.addEventListener("click",()=>{ const o=el.textContent; el.textContent="✓ themes.zip downloaded!"; setTimeout(()=>el.textContent=o,1400); });} },
+      oaC1:(el)=>{this.oaC1=el;}, oaC2:(el)=>{this.oaC2=el;}, oaC3:(el)=>{this.oaC3=el;},
+    };
+  }
+
+  fillChips(el, items, color) {
+    if (!el || el._filled) return; el._filled = true;
+    items.forEach(t => {
+      const s = document.createElement("span");
+      s.textContent = t;
+      s.style.cssText = `font-family:'Space Mono';font-size:12px;font-weight:700;color:#FFF7EC;background:rgba(255,255,255,.06);border:2px solid ${color};border-radius:18px;padding:6px 12px;transition:transform .15s,background .15s;cursor:default;`;
+      s.addEventListener("mouseenter",()=>{ s.style.transform="translateY(-3px) rotate(-2deg)"; s.style.background=color; });
+      s.addEventListener("mouseleave",()=>{ s.style.transform=""; s.style.background="rgba(255,255,255,.06)"; });
+      el.appendChild(s);
+    });
+  }
+
+  bindSwatch(el, color) {
+    if (!el || el._b) return; el._b = 1;
+    el.addEventListener("click", () => {
+      if (this.tfPvTitle) this.tfPvTitle.style.color = color;
+      if (this.tfPvBtn) this.tfPvBtn.style.background = color;
+      if (this.tfPreview) this.tfPreview.style.borderColor = color;
+      if (this.tfHex) this.tfHex.textContent = color.toUpperCase();
+      el.animate([{transform:"scale(1.4)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"});
+    });
+  }
+
+  animateCount(el, target, suffix) {
+    if (!el || el._done) return; el._done = true;
+    const dur = 1400, start = performance.now();
+    const fmt = (n) => n >= 1000 ? Math.round(n).toLocaleString() : Math.round(n);
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * e) + (suffix || "");
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = fmt(target) + (suffix || "");
+    };
+    requestAnimationFrame(tick);
+  }
+
+  componentDidMount() {
+    const root = this.root;
+    if (!root) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // duplicate marquee for seamless loop
+    if (this.marquee && this.marquee.parentElement) {
+      this.marquee.parentElement.appendChild(this.marquee.cloneNode(true));
+    }
+
+    // rainbow scroll-progress bar
+    const bar = document.createElement("div");
+    bar.style.cssText = "position:fixed;top:0;left:0;height:5px;width:0;z-index:100;background:linear-gradient(90deg,#FF5A36,#FFC53D,#11B57A,#2E8BF7,#6C4CFF,#FF5DA2);transition:width .08s linear;";
+    document.body.appendChild(bar);
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = (h.scrollHeight - h.clientHeight) || 1;
+      bar.style.width = Math.min(100, (h.scrollTop / max) * 100) + "%";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // hero entrance — spring stagger (CSS transitions, rAF-triggered)
+    const hero = root.querySelector("#top > div");
+    if (hero && !reduce) {
+      const kids = Array.from(hero.children);
+      kids.forEach((el, i) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(36px) scale(.96)";
+        el.style.transition = "opacity .7s cubic-bezier(.18,.9,.25,1.2), transform .7s cubic-bezier(.18,.9,.25,1.2)";
+        el.style.transitionDelay = (120 + i * 130) + "ms";
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        kids.forEach(el => { el.style.opacity = "1"; el.style.transform = "none"; });
+      }));
+    }
+    // squiggle draw-on under "friendly"
+    const path = root.querySelector("#top svg path");
+    if (path && !reduce) {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.style.transition = "stroke-dashoffset .85s ease-out .8s";
+      requestAnimationFrame(() => requestAnimationFrame(() => { path.style.strokeDashoffset = "0"; }));
+    }
+
+    // scroll reveal — spring + per-parent stagger, preserving base transform
+    const reveals = Array.from(root.querySelectorAll("[data-reveal]"));
+    reveals.forEach(el => {
+      const base = el.style.transform || "";
+      el._base = base;
+      el.style.opacity = "0";
+      el.style.transform = (base + " translateY(48px) scale(.93)").trim();
+      el.style.transition = "opacity .7s cubic-bezier(.18,.9,.25,1.12), transform .7s cubic-bezier(.18,.9,.25,1.12)";
+    });
+    if (reduce) {
+      reveals.forEach(el => { el.style.opacity = "1"; el.style.transform = el._base || "none"; });
+    } else {
+      const idxIn = (el) => {
+        const sib = Array.from(el.parentElement.children).filter(c => c.hasAttribute("data-reveal"));
+        return Math.max(0, sib.indexOf(el));
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.style.transitionDelay = (idxIn(en.target) * 95) + "ms";
+            en.target.style.opacity = "1";
+            en.target.style.transform = en.target._base || "none";
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+    }
+
+    // counters
+    const counters = this.root ? this.root.querySelectorAll("[data-count]") : [];
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const t = parseFloat(en.target.getAttribute("data-count"));
+          this.animateCount(en.target, t, en.target.getAttribute("data-suffix") || "");
+          cio.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => cio.observe(el));
+
+    // OA mock counters
+    const oaObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          if (this.oaC1) this.animateCount(this.oaC1, 12000, "+");
+          if (this.oaC2) this.animateCount(this.oaC2, 700, "+");
+          if (this.oaC3) this.animateCount(this.oaC3, 5000, "+");
+          oaObs.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    if (this.oaC1) oaObs.observe(this.oaC1);
+
+    // card tilt — stronger 3D + lift
+    const tilts = root.querySelectorAll("[data-tilt]");
+    tilts.forEach(card => {
+      card.style.transition = "transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease";
+      card.style.willChange = "transform";
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(1100px) rotateX(${-py*6}deg) rotateY(${px*6}deg) translateY(-8px) scale(1.015)`;
+      });
+      card.addEventListener("mouseleave", () => { card.style.transform = "none"; });
+    });
+
+    // pressable buttons (anything with a hard offset shadow)
+    root.querySelectorAll("a,button").forEach(b => {
+      const st = b.getAttribute("style") || "";
+      if (!/box-shadow:\s*\dpx/.test(st)) return;
+      b.style.transition = "transform .13s cubic-bezier(.2,.7,.2,1.4)";
+      b.addEventListener("mouseenter", () => { b.style.transform = "translate(-3px,-3px)"; });
+      b.addEventListener("mouseleave", () => { b.style.transform = "none"; });
+      b.addEventListener("mousedown", () => { b.style.transform = "translate(2px,2px)"; });
+      b.addEventListener("mouseup", () => { b.style.transform = "translate(-3px,-3px)"; });
+    });
+
+    // nav pill hover fill
+    root.querySelectorAll('nav a[href^="#"]').forEach(a => {
+      a.style.transition = "background .2s, color .2s, transform .2s";
+      a.addEventListener("mouseenter", () => { a.style.background = "#1a1410"; a.style.color = "#FFF7EC"; a.style.transform = "translateY(-2px)"; });
+      a.addEventListener("mouseleave", () => { a.style.background = "transparent"; a.style.color = "#1a1410"; a.style.transform = "none"; });
+    });
+  }
+}
+</script>
+</body>
+</html>
